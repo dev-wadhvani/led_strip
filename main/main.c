@@ -47,188 +47,78 @@ void app_main(void)
         ws2812_clear(&led_strip)
     );
 
-    vTaskDelay(pdMS_TO_TICKS(1000));
+    vTaskDelay(pdMS_TO_TICKS(500));
 
     //------------------------------------------------
-    // Main Animation Loop
+    // Chasing RGB Pattern
     //------------------------------------------------
 
     while (1)
     {
         //--------------------------------------------
-        // RED
+        // LED1 RED
         //--------------------------------------------
 
-        ws2812_set_pixel(
-            &led_strip,
-            0,
-            255,
-            0,
-            0
-        );
-
-        ws2812_set_pixel(
-            &led_strip,
-            1,
-            255,
-            0,
-            0
-        );
+        ws2812_set_pixel(&led_strip, 0, 255, 0, 0);
+        ws2812_set_pixel(&led_strip, 1, 0, 0, 0);
 
         ws2812_refresh(&led_strip);
 
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(200));
 
         //--------------------------------------------
-        // GREEN
+        // LED2 RED
         //--------------------------------------------
 
-        ws2812_set_pixel(
-            &led_strip,
-            0,
-            0,
-            255,
-            0
-        );
-
-        ws2812_set_pixel(
-            &led_strip,
-            1,
-            0,
-            255,
-            0
-        );
+        ws2812_set_pixel(&led_strip, 0, 0, 0, 0);
+        ws2812_set_pixel(&led_strip, 1, 255, 0, 0);
 
         ws2812_refresh(&led_strip);
 
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(200));
 
         //--------------------------------------------
-        // BLUE
+        // LED1 GREEN
         //--------------------------------------------
 
-        ws2812_set_pixel(
-            &led_strip,
-            0,
-            0,
-            0,
-            255
-        );
-
-        ws2812_set_pixel(
-            &led_strip,
-            1,
-            0,
-            0,
-            255
-        );
+        ws2812_set_pixel(&led_strip, 0, 0, 255, 0);
+        ws2812_set_pixel(&led_strip, 1, 0, 0, 0);
 
         ws2812_refresh(&led_strip);
 
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(200));
 
         //--------------------------------------------
-        // YELLOW
+        // LED2 GREEN
         //--------------------------------------------
 
-        ws2812_set_pixel(
-            &led_strip,
-            0,
-            255,
-            255,
-            0
-        );
-
-        ws2812_set_pixel(
-            &led_strip,
-            1,
-            255,
-            255,
-            0
-        );
+        ws2812_set_pixel(&led_strip, 0, 0, 0, 0);
+        ws2812_set_pixel(&led_strip, 1, 0, 255, 0);
 
         ws2812_refresh(&led_strip);
 
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(200));
 
         //--------------------------------------------
-        // CYAN
+        // LED1 BLUE
         //--------------------------------------------
 
-        ws2812_set_pixel(
-            &led_strip,
-            0,
-            0,
-            255,
-            255
-        );
-
-        ws2812_set_pixel(
-            &led_strip,
-            1,
-            0,
-            255,
-            255
-        );
+        ws2812_set_pixel(&led_strip, 0, 0, 0, 255);
+        ws2812_set_pixel(&led_strip, 1, 0, 0, 0);
 
         ws2812_refresh(&led_strip);
 
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(200));
 
         //--------------------------------------------
-        // MAGENTA
+        // LED2 BLUE
         //--------------------------------------------
 
-        ws2812_set_pixel(
-            &led_strip,
-            0,
-            255,
-            0,
-            255
-        );
-
-        ws2812_set_pixel(
-            &led_strip,
-            1,
-            255,
-            0,
-            255
-        );
+        ws2812_set_pixel(&led_strip, 0, 0, 0, 0);
+        ws2812_set_pixel(&led_strip, 1, 0, 0, 255);
 
         ws2812_refresh(&led_strip);
 
-        vTaskDelay(pdMS_TO_TICKS(1000));
-
-        //--------------------------------------------
-        // WHITE
-        //--------------------------------------------
-
-        ws2812_set_pixel(
-            &led_strip,
-            0,
-            255,
-            255,
-            255
-        );
-
-        ws2812_set_pixel(
-            &led_strip,
-            1,
-            255,
-            255,
-            255
-        );
-
-        ws2812_refresh(&led_strip);
-
-        vTaskDelay(pdMS_TO_TICKS(1000));
-
-        //--------------------------------------------
-        // OFF
-        //--------------------------------------------
-
-        ws2812_clear(&led_strip);
-
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(200));
     }
 }
