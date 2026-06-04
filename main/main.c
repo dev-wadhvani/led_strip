@@ -2,6 +2,7 @@
 #include "freertos/task.h"
 
 #include "esp_log.h"
+#include "esp_heap_caps.h"
 
 #include "ws2812_spi.h"
 
@@ -17,6 +18,57 @@
 //====================================================
 
 static ws2812_t led_strip;
+
+//====================================================
+// RAM Print Function
+//====================================================
+
+static void print_ram_info(void)
+{
+    size_t free_heap =
+        esp_get_free_heap_size();
+
+    size_t min_free_heap =
+        esp_get_minimum_free_heap_size();
+
+    size_t internal_heap =
+        heap_caps_get_free_size(
+            MALLOC_CAP_INTERNAL
+        );
+
+    size_t largest_free_block_internal =
+        heap_caps_get_largest_free_block(
+            MALLOC_CAP_INTERNAL
+        );
+
+    ESP_LOGI("RAM", "====================================");
+
+    ESP_LOGI(
+        "RAM",
+        "Free Heap = %lu",
+        (unsigned long)free_heap
+    );
+
+    ESP_LOGI(
+        "RAM",
+        "Minimum Free Heap Ever = %lu",
+        (unsigned long)min_free_heap
+    );
+
+    ESP_LOGI(
+        "RAM",
+        "Internal Heap Free = %lu",
+        (unsigned long)internal_heap
+    );
+
+    ESP_LOGI(
+        "RAM",
+        "largest_free_block_internal = %lu",
+        (unsigned long)largest_free_block_internal
+    );
+
+    ESP_LOGI("RAM", "====================================");
+}
 
 //====================================================
 // Main Application
@@ -38,6 +90,12 @@ void app_main(void)
             WS2812_LED_COUNT
         )
     );
+
+    //------------------------------------------------
+    // Print RAM Info
+    //------------------------------------------------
+
+    print_ram_info();
 
     //------------------------------------------------
     // Clear LEDs Initially
