@@ -14,5 +14,6 @@
     "--background-index",
     "--query-driver=**",
     "--compile-commands-dir=c:\\Users\\Dev\\led_strip\\build"
-  ]
+  ],
+  "idf.flashType": "UART"
 }

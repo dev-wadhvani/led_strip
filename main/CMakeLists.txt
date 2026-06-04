@@ -1,5 +1,8 @@
 idf_component_register(
-    SRCS "led_strip_example_main.c"
-    INCLUDE_DIRS "."
-    REQUIRES led_strip
+    SRCS
+        "main.c"
+        "ws2812_spi.c"
+
+    INCLUDE_DIRS
+        "."
 )
